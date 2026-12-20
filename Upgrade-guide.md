@@ -143,12 +143,13 @@ git log --oneline <new-tag>..local/stable
 just status
 ```
 
-The source survey stays off only while the app mounts it through the
-`packages/views/onboarding` barrel. This must print nothing; a hit means
-upstream mounts the real modal another way:
+The source survey and the GitHub star card stay off only while the app mounts
+them through the `packages/views/onboarding` and `packages/views/star-prompt`
+barrels. This must print nothing; a hit means upstream mounts a real component
+another way:
 
 ```bash
-rg -n 'from "[^"]*source-backfill-modal"' packages apps -g '!*.test.*'
+rg -n 'from "([^"]*source-backfill-modal|\./star-prompt|[^"]*/star-prompt/star-prompt)"' packages apps -g '!*.test.*'
 ```
 
 Conflict hotspots:
@@ -159,6 +160,7 @@ Conflict hotspots:
 | `server/go.mod`, `server/go.sum` | Go dependency bumps; regenerate with `go mod tidy` |
 | future telemetry / update patches | code changes on upstream-owned files; keep one concern per commit |
 | `packages/views/onboarding/index.ts` | exports a `SourceBackfillModal` stub that renders nothing, so the source survey never opens; keep the stub when upstream edits the barrel. `packages/views/billing/launch-offer-coordination.test.tsx` imports the real modal from its own file |
+| `packages/views/star-prompt/index.ts` | exports a `StarPrompt` stub that renders nothing, so the GitHub star card never opens; keep the stub when upstream edits the barrel |
 | `docs/PRODUCTION_*.md`, `docs/assets/production/` | fork-only files; no upstream counterpart, normally conflict-free |
 
 Keep **Settings → Actions → General → Actions permissions → Disable actions**

@@ -9,10 +9,9 @@ replaces them.
 
 ### Changed
 
-- The "How did you hear about Multica?" survey no longer opens, on web or
-  Desktop. Answers saved before stay on the account. The GitHub star card no
-  longer waits for the survey, so it can appear in a session where the survey
-  used to open first.
+- The "How did you hear about Multica?" survey and the "Star us on GitHub"
+  card no longer appear, on web or Desktop. Survey answers saved before stay
+  on the account. "Star on GitHub" in the help menu still works.
 
 ## [v0.17.0-paswolf.2](https://github.com/paswolf/multica/releases/tag/v0.17.0-paswolf.2) — base `v0.17.0`
 
