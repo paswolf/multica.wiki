@@ -143,6 +143,14 @@ git log --oneline <new-tag>..local/stable
 just status
 ```
 
+The source survey stays off only while the app mounts it through the
+`packages/views/onboarding` barrel. This must print nothing; a hit means
+upstream mounts the real modal another way:
+
+```bash
+rg -n 'from "[^"]*source-backfill-modal"' packages apps -g '!*.test.*'
+```
+
 Conflict hotspots:
 
 | File / area | Why it conflicts |
@@ -150,6 +158,7 @@ Conflict hotspots:
 | `pnpm-lock.yaml` | dependency fixes; never hand-merge — take upstream's file, re-apply the manifest edits, then `pnpm install --lockfile-only` |
 | `server/go.mod`, `server/go.sum` | Go dependency bumps; regenerate with `go mod tidy` |
 | future telemetry / update patches | code changes on upstream-owned files; keep one concern per commit |
+| `packages/views/onboarding/index.ts` | exports a `SourceBackfillModal` stub that renders nothing, so the source survey never opens; keep the stub when upstream edits the barrel. `packages/views/billing/launch-offer-coordination.test.tsx` imports the real modal from its own file |
 | `docs/PRODUCTION_*.md`, `docs/assets/production/` | fork-only files; no upstream counterpart, normally conflict-free |
 
 Keep **Settings → Actions → General → Actions permissions → Disable actions**

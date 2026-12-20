@@ -5,6 +5,15 @@ tags (`v<upstream-release>-paswolf.<n>`) and describe observable behaviour, not
 the implementation. Upstream's release notes remain upstream's; this file never
 replaces them.
 
+## Unreleased — base `v0.17.0`
+
+### Changed
+
+- The "How did you hear about Multica?" survey no longer opens, on web or
+  Desktop. Answers saved before stay on the account. The GitHub star card no
+  longer waits for the survey, so it can appear in a session where the survey
+  used to open first.
+
 ## [v0.17.0-paswolf.2](https://github.com/paswolf/multica/releases/tag/v0.17.0-paswolf.2) — base `v0.17.0`
 
 ### Added
