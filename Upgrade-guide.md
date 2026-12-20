@@ -186,7 +186,7 @@ Push the verified tag before creating its GitHub release. Leave `local/stable`
 on the remote unchanged until a signed release is Latest.
 
 ```bash
-tag=v0.17.0-paswolf.2          # replace with the tag you verified in step 3
+tag=v0.17.0-paswolf.3          # replace with the tag you verified in step 3
 git push origin "refs/tags/$tag"
 just build-cli "$tag"          # dist/paswolf/cli
 just release-cli "$tag"        # signed CLI assets, not Latest

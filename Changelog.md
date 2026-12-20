@@ -5,13 +5,22 @@ tags (`v<upstream-release>-paswolf.<n>`) and describe observable behaviour, not
 the implementation. Upstream's release notes remain upstream's; this file never
 replaces them.
 
-## Unreleased — base `v0.17.0`
+## [v0.17.0-paswolf.3](https://github.com/paswolf/multica/releases/tag/v0.17.0-paswolf.3) — base `v0.17.0`
 
 ### Changed
 
+- This release includes signed CLI archives, a Helm chart, and backend, web,
+  and collaboration images for Linux amd64 and arm64.
 - The "How did you hear about Multica?" survey and the "Star us on GitHub"
   card no longer appear, on web or Desktop. Survey answers saved before stay
   on the account. "Star on GitHub" in the help menu still works.
+
+### Fork workflow
+
+- The `v0.17.0-paswolf.1` tag on GitHub pointed at a commit of the old
+  `v0.15.0`-based stack. It now points at `3c8d365`, the commit its images
+  were built from. Clones that fetched the old tag update it with
+  `git fetch --tags --force`.
 
 ## [v0.17.0-paswolf.2](https://github.com/paswolf/multica/releases/tag/v0.17.0-paswolf.2) — base `v0.17.0`
 
