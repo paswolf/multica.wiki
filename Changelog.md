@@ -5,7 +5,7 @@ tags (`v<upstream-release>-paswolf.<n>`) and describe observable behaviour, not
 the implementation. Upstream's release notes remain upstream's; this file never
 replaces them.
 
-## Unreleased
+## [v0.17.0-paswolf.2](https://github.com/paswolf/multica/releases/tag/v0.17.0-paswolf.2) — base `v0.17.0`
 
 ### Added
 
@@ -15,6 +15,9 @@ replaces them.
 
 ### Changed
 
+- The fork now builds on upstream `v0.17.0`. This release includes signed
+  CLI archives, a Helm chart, and backend, web, and collaboration images
+  for Linux amd64 and arm64.
 - Both production designs turn on the Slack integration: AWS Network Firewall
   in one Availability Zone passes HTTPS to `slack.com` and its subdomains and
   nothing else, AWS traffic stays on the VPC endpoints, and
