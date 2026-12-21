@@ -152,10 +152,17 @@ another way:
 rg -n 'from "([^"]*source-backfill-modal|\./star-prompt|[^"]*/star-prompt/star-prompt)"' packages apps -g '!*.test.*'
 ```
 
+The workflow files must match upstream. This must print nothing either:
+
+```bash
+git diff --stat <new-tag> local/stable -- .github
+```
+
 Conflict hotspots:
 
 | File / area | Why it conflicts |
 | --- | --- |
+| `.github/workflows/` | an early commit disables the triggers and a later one restores upstream's files, so both can conflict or silently drop new upstream lines; the result must equal the release tag |
 | `pnpm-lock.yaml` | dependency fixes; never hand-merge — take upstream's file, re-apply the manifest edits, then `pnpm install --lockfile-only` |
 | `server/go.mod`, `server/go.sum` | Go dependency bumps; regenerate with `go mod tidy` |
 | future telemetry / update patches | code changes on upstream-owned files; keep one concern per commit |
@@ -186,7 +193,7 @@ Push the verified tag before creating its GitHub release. Leave `local/stable`
 on the remote unchanged until a signed release is Latest.
 
 ```bash
-tag=v0.17.0-paswolf.3          # replace with the tag you verified in step 3
+tag=v0.17.1-paswolf.1          # replace with the tag you verified in step 3
 git push origin "refs/tags/$tag"
 just build-cli "$tag"          # dist/paswolf/cli
 just release-cli "$tag"        # signed CLI assets, not Latest

@@ -5,6 +5,17 @@ tags (`v<upstream-release>-paswolf.<n>`) and describe observable behaviour, not
 the implementation. Upstream's release notes remain upstream's; this file never
 replaces them.
 
+## [v0.17.1-paswolf.1](https://github.com/paswolf/multica/releases/tag/v0.17.1-paswolf.1) — base `v0.17.1`
+
+### Changed
+
+- The fork now builds on upstream `v0.17.1`. This release includes signed
+  CLI archives, a Helm chart, and backend, web, and collaboration images
+  for Linux amd64 and arm64.
+- Upstream moved the Pop, GitHub, Blueprint, and Notion themes to the theme
+  store, which this fork turns off by default. A device that uses one of them
+  keeps it; the others are only available with the store turned on.
+
 ## [v0.17.0-paswolf.3](https://github.com/paswolf/multica/releases/tag/v0.17.0-paswolf.3) — base `v0.17.0`
 
 ### Changed
