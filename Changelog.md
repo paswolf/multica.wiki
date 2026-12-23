@@ -5,6 +5,21 @@ tags (`v<upstream-release>-paswolf.<n>`) and describe observable behaviour, not
 the implementation. Upstream's release notes remain upstream's; this file never
 replaces them.
 
+## [v0.17.2-paswolf.1](https://github.com/paswolf/multica/releases/tag/v0.17.2-paswolf.1) — base `v0.17.2`
+
+### Changed
+
+- The fork now builds on upstream `v0.17.2`. This release includes signed
+  CLI archives, a Helm chart, and backend, web, and collaboration images
+  for Linux amd64 and arm64.
+
+### Security
+
+- Cleared five newly reported high-severity advisories in production
+  dependencies: `es-toolkit` 1.54.0, `parse5` 8.1.1 (with
+  `hast-util-from-html` 2.1.0 and `hast-util-raw` 9.2.2), `plist` 6.0.2,
+  `css-select` 7.0.0, and `domutils` 4.1.2. `just audit` is clean.
+
 ## [v0.17.1-paswolf.1](https://github.com/paswolf/multica/releases/tag/v0.17.1-paswolf.1) — base `v0.17.1`
 
 ### Changed
