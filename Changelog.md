@@ -5,6 +5,29 @@ tags (`v<upstream-release>-paswolf.<n>`) and describe observable behaviour, not
 the implementation. Upstream's release notes remain upstream's; this file never
 replaces them.
 
+## [v0.17.3-paswolf.1](https://github.com/paswolf/multica/releases/tag/v0.17.3-paswolf.1) — base `v0.17.3`
+
+### Changed
+
+- The fork now builds on upstream `v0.17.3`. This release includes signed
+  CLI archives, a Helm chart, and backend, web, and collaboration images
+  for Linux amd64 and arm64.
+
+### Security
+
+- Two-step verification and passkey sign-in set their session cookies with
+  the same Secure and CSRF rules as the other sign-in paths, including
+  behind a trusted HTTPS reverse proxy.
+- Browser analytics still identifies the signed-in user by ID only, never
+  by email or display name.
+
+### Fork workflow
+
+- Applied upstream's one-line fix from `62f74502c` for a command palette
+  test that pinned a snooze deadline to `2026-12-25T09:00:00Z` and failed
+  once that time passed. Upstream has tagged `v0.17.4` but not published
+  it, so the base remains `v0.17.3`.
+
 ## [v0.17.2-paswolf.1](https://github.com/paswolf/multica/releases/tag/v0.17.2-paswolf.1) — base `v0.17.2`
 
 ### Changed
